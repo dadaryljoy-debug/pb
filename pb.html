@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Year End Reunion 2025</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Load Elegant Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+        
+        :root {
+            --deep-navy: #0F172A;
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --silver: #E2E8F0;
+            --dark-overlay: rgba(15, 23, 42, 0.35);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--silver);
+            min-height: 100vh;
+            background-color: #050505;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            /* Made the background slightly more transparent black to let particles pop */
+            background: radial-gradient(circle at center, #0a0e35 0%, #000000 100%);
+        }
+
+        .glass-panel {
+            /* Adjusted opacity from 0.7 to 0.4 for better visibility of background */
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.3); /* Gold border */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .gold-text {
+            color: transparent;
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gold-border {
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        #video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            border-radius: 8px;
+            transform: scaleX(-1); /* Mirror effect */
+            background-color: #000;
+        }
+
+        .elegant-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA771C 100%);
+            color: #0F172A;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            border: none;
+        }
+
+        .elegant-btn:disabled {
+            background: #475569;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .elegant-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, #FCF6BA 0%, #D4AF37 100%);
+        }
+
+        .countdown-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            border-radius: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .countdown-num {
+            font-family: 'Cinzel', serif;
+            font-size: 8rem;
+            color: #D4AF37;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive adjustments for mobile */
+        @media (max-width: 768px) {
+            .countdown-num { font-size: 5rem; }
+            h1 { font-size: 2.5rem !important; }
+            .grid-cols-5 { grid-template-columns: 1fr; }
+            .lg\:col-span-3, .lg\:col-span-2 { grid-column: auto; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Background Fireworks -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <main class="relative z-10 w-full max-w-6xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="text-center py-6 glass-panel mb-8">
+            <div class="inline-block border-b-2 border-yellow-600 pb-4 mb-2">
+                <h1 class="text-5xl md:text-7xl font-black mb-2 gold-text" style="font-family: 'Cinzel', serif;">
+                    YEAR END REUNION
+                </h1>
+                <div class="flex items-center justify-center gap-4 mt-2">
+                    <div class="h-[1px] w-12 bg-yellow-600"></div>
+                    <span class="text-3xl md:text-5xl text-white font-light tracking-[0.2em]" style="font-family: 'Cinzel', serif;">2025</span>
+                    <div class="h-[1px] w-12 bg-yellow-600"></div>
+                </div>
+            </div>
+            <p class="text-xl font-light tracking-[0.3em] text-gray-300 mt-4 uppercase">
+                <i class="fas fa-calendar-alt text-yellow-600 mr-2"></i> December 29
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            
+            <!-- Left Column: Camera & Capture -->
+            <div class="lg:col-span-3 space-y-6">
+                <div class="glass-panel p-4 md:p-6 space-y-6">
+                    <div class="flex justify-between items-center border-b border-gray-700 pb-3">
+                        <h2 class="text-xl font-bold text-gray-200 uppercase tracking-widest font-serif">
+                            <i class="fas fa-camera text-yellow-500 mr-2"></i> Photobooth
+                        </h2>
+                        <div id="camStatus" class="text-xs text-red-400 font-mono">Kumokonekta sa Camera...</div>
+                    </div>
+                    
+                    <!-- Video Wrapper -->
+                    <div class="relative gold-border rounded-lg overflow-hidden bg-black shadow-2xl">
+                        <video id="video" autoplay playsinline class="w-full"></video>
+                        
+                        <!-- Initial Camera Button (Fallback only) -->
+                        <div id="enableCamOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 z-30 hidden">
+                            <i class="fas fa-camera-retro text-6xl text-gray-600 mb-4"></i>
+                            <button id="enableCamBtn" class="elegant-btn px-8 py-3 rounded-full text-sm md:text-base">
+                                Paganahin ang Camera (I-click Dito)
+                            </button>
+                            <p id="camErrorMsg" class="text-sm text-red-400 mt-4 px-8 text-center font-bold">
+                                Kailangan ng Camera Access.
+                            </p>
+                            <p id="camInstruction" class="text-xs text-gray-400 mt-2 px-8 text-center">
+                                **PARA SA PHONE/PC:** I-click ang button sa itaas. Kung denied pa rin, hanapin ang **Site Settings** ng Chrome at i-allow ang Camera.
+                            </p>
+                        </div>
+
+                        <!-- Countdown -->
+                        <div id="countdown-overlay" class="countdown-overlay">
+                            <div id="countdown-text" class="text-2xl md:text-4xl text-white mb-4 font-serif italic">Humanda...</div>
+                            <div id="countdown" class="countdown-num">3</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <button id="startBtn" class="elegant-btn w-full py-4 rounded-lg text-xl md:text-2xl flex items-center justify-center gap-3 shadow-lg" disabled>
+                        <span>Simulan ang Session</span>
+                    </button>
+                    
+                    <!-- Mini Previews -->
+                    <div class="pt-2">
+                        <div id="previewContainer" class="flex justify-center gap-2 md:gap-4 p-2 md:p-3 rounded-lg bg-gray-900/50 border border-gray-700 min-h-[80px]">
+                            <p class="text-xs text-gray-500 self-center italic">Ang mga kuha ay lalabas dito</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Settings & Output -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Frame Upload -->
+                <div class="glass-panel p-6 space-y-4">
+                    <h2 class="text-lg font-bold text-gray-200 uppercase tracking-widest border-b border-gray-700 pb-2 font-serif">
+                        <i class="fas fa-magic text-yellow-500 mr-2"></i> Frame Overlay
+                    </h2>
+                    <label for="frameInput" class="block w-full text-center cursor-pointer p-4 rounded-lg border border-dashed border-gray-500 hover:border-yellow-500 hover:bg-gray-800 transition group" id="frameLabel">
+                        <i class="fas fa-cloud-upload-alt text-2xl text-gray-400 group-hover:text-yellow-500 mb-2 block"></i> 
+                        <span id="frameStatusText" class="text-sm text-gray-300">Mag-upload ng Transparent PNG (Opsyonal)</span>
+                    </label>
+                    <input type="file" id="frameInput" accept="image/png" class="hidden" />
+                </div>
+
+                <!-- Result -->
+                <div class="glass-panel p-6 flex flex-col items-center">
+                    <h2 class="text-lg font-bold text-gray-200 uppercase tracking-widest border-b border-gray-700 pb-2 mb-4 font-serif w-full text-center">
+                        <i class="fas fa-photo-video text-yellow-500 mr-2"></i> Souvenir
+                    </h2>
+                    
+                    <!-- Output Container -->
+                    <div class="relative w-full shadow-2xl rounded-sm border-4 border-white">
+                        <!-- Canvas is hidden until ready, image shown for download -->
+                        <canvas id="outputCanvas" class="hidden"></canvas>
+                        <img id="finalImage" class="w-full h-auto hidden" alt="Souvenir">
+                        
+                        <div id="placeholder" class="bg-gray-800 aspect-[3/2] flex flex-col items-center justify-center text-gray-600">
+                            <i class="fas fa-glass-cheers text-5xl mb-3 opacity-50"></i>
+                            <span class="text-xs uppercase tracking-widest">Preview Area</span>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="processing" class="absolute inset-0 bg-gray-900/90 flex flex-col items-center justify-center hidden z-40">
+                            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-yellow-500 mb-4"></div>
+                            <p class="text-yellow-500 font-serif tracking-widest text-sm uppercase">Dine-develop ang mga Kuha...</p>
+                        </div>
+                    </div>
+
+                    <button id="saveBtn" class="elegant-btn mt-6 py-3 px-8 rounded-full text-sm hidden w-full">
+                        <i class="fas fa-download mr-2"></i> I-save ang Larawan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Alert Box -->
+    <div id="messageBox" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 border border-yellow-600 text-white px-8 py-4 rounded-lg shadow-2xl z-50 hidden text-center">
+        <span id="msgText">Pabatid</span>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const OUTPUT_WIDTH = 1800;
+        const OUTPUT_HEIGHT = 1200; // Landscape 3:2 aspect ratio is more classic/elegant
+        const MAX_SHOTS = 3;
+
+        // --- DOM ELEMENTS ---
+        const video = document.getElementById('video');
+        const outputCanvas = document.getElementById('outputCanvas');
+        const ctx = outputCanvas.getContext('2d');
+        const startBtn = document.getElementById('startBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const enableCamBtn = document.getElementById('enableCamBtn');
+        const enableCamOverlay = document.getElementById('enableCamOverlay');
+        const frameInput = document.getElementById('frameInput');
+        const frameStatusText = document.getElementById('frameStatusText');
+        const countdownOverlay = document.getElementById('countdown-overlay');
+        const countdownText = document.getElementById('countdown-text');
+        const countdownEl = document.getElementById('countdown');
+        const placeholder = document.getElementById('placeholder');
+        const processing = document.getElementById('processing');
+        const previewContainer = document.getElementById('previewContainer');
+        const finalImage = document.getElementById('finalImage');
+        const camStatus = document.getElementById('camStatus');
+        const messageBox = document.getElementById('messageBox');
+        const camErrorMsg = document.getElementById('camErrorMsg');
+        const camInstruction = document.getElementById('camInstruction');
+        
+        let stream = null;
+        let captures = []; 
+        let frameImg = null;
+        let isCameraReady = false;
+
+        // --- CAMERA LOGIC (Mobile Friendly & Auto-Start) ---
+        
+        async function startCamera() {
+            // Check if camera is already running to avoid unnecessary calls
+            if (isCameraReady) return;
+
+            try {
+                // Reset UI states
+                camStatus.innerText = "Kumukuha ng Access...";
+                
+                // Constraints (using both facingMode for mobile and general ideal sizes)
+                const constraints = {
+                    audio: false,
+                    video: {
+                        facingMode: "user", // For front/selfie camera (default for most webcams)
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    }
+                };
+
+                // Attempt to get user media
+                stream = await navigator.mediaDevices.getUserMedia(constraints);
+                video.srcObject = stream;
+                
+                // Important: Wait for video to be ready
+                video.onloadedmetadata = () => {
+                    video.play();
+                    enableCamOverlay.classList.add('hidden'); // Itago ang overlay
+                    isCameraReady = true;
+                    camStatus.innerHTML = '<span class="text-green-400">● Live (Ready)</span>';
+                    updateStartButton();
+                };
+
+            } catch(e) {
+                console.error("Camera Error:", e);
+                isCameraReady = false;
+                camStatus.innerHTML = '<span class="text-red-500">Camera BLOCKED!</span>';
+                
+                // Show the overlay button if auto-start fails
+                enableCamOverlay.classList.remove('hidden');
+                
+                let msg = "Hindi ma-access ang camera.";
+                let instruction = "Siguraduhin na walang ibang app (Zoom, Skype, atbp.) na gumagamit nito, at i-click ang 'Paganahin ang Camera'.";
+
+                if(e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError') {
+                    // Specific message for denied access
+                    msg = "PERMISSION DENIED: I-block o hinarangan mo ang camera access.";
+                    instruction = "**PARA SA PHONE/PC:** I-click ang button sa itaas. Kung denied pa rin, hanapin ang **Site Settings** ng Chrome at i-allow ang Camera.";
+                } else if(e.name === 'NotFoundError') {
+                    msg = "Walang Camera na Natagpuan.";
+                    instruction = "Siguraduhin na ang webcam ay nakakonekta sa iyong PC.";
+                } else if(e.name === 'NotReadableError') {
+                    msg = "Ginagamit ang Camera ng Ibang Application.";
+                    instruction = "Isara muna ang lahat ng app (Zoom, Teams, Skype, atbp.) na gumagamit ng iyong camera, at subukang i-click muli ang 'Paganahin ang Camera'.";
+                }
+                
+                camErrorMsg.innerText = msg;
+                camInstruction.innerText = instruction;
+                updateStartButton(); // Ensure button is disabled
+            }
+        }
+
+        // Try to start AUTOMATICALLY when page loads
+        document.addEventListener("DOMContentLoaded", () => {
+            startCamera();
+        });
+
+        // Manual Retry Button (If auto-start failed)
+        enableCamBtn.onclick = () => {
+            startCamera();
+        };
+
+        function updateStartButton() {
+            if (isCameraReady) {
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fas fa-camera-retro"></i> Simulan ang Photo Session';
+                startBtn.classList.remove('opacity-50');
+            } else {
+                startBtn.disabled = true;
+                startBtn.innerHTML = 'Hinihintay ang Camera...';
+            }
+        }
+
+        // --- FRAME UPLOAD ---
+        frameInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type === 'image/png') {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    frameImg = new Image();
+                    frameImg.onload = () => {
+                        frameStatusText.innerHTML = `<span class="text-yellow-500 font-bold">✓ Frame Loaded</span>`;
+                    };
+                    frameImg.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // --- CAPTURE SEQUENCE ---
+        startBtn.onclick = async () => {
+            if (!isCameraReady) return;
+            
+            captures = [];
+            previewContainer.innerHTML = '<p class="text-xs text-gray-500 self-center italic">Ang mga kuha ay lalabas dito</p>'; 
+            startBtn.disabled = true;
+            saveBtn.style.display = 'none';
+            finalImage.style.display = 'none';
+            placeholder.classList.remove('hidden');
+
+            for(let i = 1; i <= MAX_SHOTS; i++) {
+                await runCountdown(i);
+                takeSnapshot();
+                // Small delay between shots
+                if(i < MAX_SHOTS) await delay(1000); 
+            }
+            
+            generateElegantComposite();
+        };
+
+        function runCountdown(shotNum) {
+            return new Promise(resolve => {
+                countdownOverlay.style.opacity = '1';
+                countdownOverlay.style.pointerEvents = 'auto';
+                
+                let count = 3;
+                countdownText.textContent = `Kuha ${shotNum} ng ${MAX_SHOTS}`;
+                countdownEl.textContent = count;
+                
+                const timer = setInterval(() => {
+                    count--;
+                    if(count > 0) {
+                        countdownEl.textContent = count;
+                    } else {
+                        clearInterval(timer);
+                        countdownEl.textContent = "SMILE!";
+                        
+                        // Flash Effect
+                        setTimeout(() => {
+                            const flash = document.createElement('div');
+                            flash.className = 'fixed inset-0 bg-white z-[100] pointer-events-none transition-opacity duration-300';
+                            document.body.appendChild(flash);
+                            
+                            setTimeout(() => { flash.style.opacity = '0'; setTimeout(()=>flash.remove(), 300); }, 50);
+                            
+                            countdownOverlay.style.opacity = '0';
+                            resolve();
+                        }, 500);
+                    }
+                }, 1000);
+            });
+        }
+
+        function takeSnapshot() {
+            const c = document.createElement('canvas');
+            // Match video dimensions
+            c.width = video.videoWidth; 
+            c.height = video.videoHeight;
+            const tempCtx = c.getContext('2d');
+            
+            // Mirror flip logic for consistency with preview
+            tempCtx.translate(c.width, 0); 
+            tempCtx.scale(-1, 1);
+            tempCtx.drawImage(video, 0, 0, c.width, c.height);
+            
+            captures.push(c);
+
+            // Add to mini preview
+            const img = document.createElement('img');
+            img.src = c.toDataURL('image/jpeg', 0.5);
+            img.className = "h-16 w-auto border border-yellow-500 rounded shadow-sm";
+            previewContainer.appendChild(img);
+        }
+
+        // Delay function
+        function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        // --- COMPOSITE GENERATION (ELEGANT LAYOUT) ---
+        function generateElegantComposite() {
+            processing.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+
+            // Allow UI update before heavy canvas work
+            setTimeout(() => {
+                outputCanvas.width = OUTPUT_WIDTH;
+                outputCanvas.height = OUTPUT_HEIGHT;
+
+                // 1. Background
+                const grad = ctx.createLinearGradient(0, 0, 0, OUTPUT_HEIGHT);
+                grad.addColorStop(0, '#0F172A'); // Deep Navy
+                grad.addColorStop(1, '#1E293B'); // Lighter Navy
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+
+                // Add texture (subtle noise/dots)
+                ctx.fillStyle = "rgba(255, 255, 255, 0.03)";
+                for(let i=0; i<500; i++) {
+                    ctx.beginPath();
+                    ctx.arc(Math.random()*OUTPUT_WIDTH, Math.random()*OUTPUT_HEIGHT, Math.random()*2, 0, Math.PI*2);
+                    ctx.fill();
+                }
+
+                // 2. Layout Constants
+                const MARGIN = 60;
+                const GAP = 40;
+                
+                const totalW = OUTPUT_WIDTH - (MARGIN*2);
+                const totalH = OUTPUT_HEIGHT - (MARGIN*2);
+                
+                const leftW = (totalW * 0.6) - GAP/2;
+                const leftH = totalH * 0.75; 
+                
+                const rightW = (totalW * 0.4) - GAP/2;
+                const rightH = (leftH - GAP) / 2;
+
+                // 3. Draw Photos with Borders
+                drawPhoto(captures[0], MARGIN, MARGIN, leftW, leftH); // Main Shot
+                drawPhoto(captures[1], MARGIN + leftW + GAP, MARGIN, rightW, rightH); // Top Right
+                drawPhoto(captures[2], MARGIN + leftW + GAP, MARGIN + rightH + GAP, rightW, rightH); // Bottom Right
+
+                // 4. Elegant Text Footer
+                const footerY = MARGIN + leftH + 40;
+                const footerH = totalH - leftH - 40;
+                const centerY = footerY + (footerH / 2);
+                const centerX = OUTPUT_WIDTH / 2;
+
+                // Gold Line
+                ctx.strokeStyle = '#D4AF37';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(MARGIN + 100, footerY);
+                ctx.lineTo(OUTPUT_WIDTH - MARGIN - 100, footerY);
+                ctx.stroke();
+
+                // Text
+                ctx.textAlign = "center";
+                
+                // "YEAR END REUNION"
+                ctx.font = "bold 90px 'Cinzel', serif";
+                ctx.fillStyle = "#F3E5AB"; // Light Gold
+                ctx.fillText("YEAR END REUNION", centerX, centerY - 20);
+
+                // "2025"
+                ctx.font = "italic 60px 'Playfair Display', serif";
+                ctx.fillStyle = "#D4AF37"; // Darker Gold
+                ctx.fillText("December 29, 2025", centerX, centerY + 60);
+
+                // 5. Overlay Frame (if uploaded)
+                if(frameImg) {
+                    ctx.drawImage(frameImg, 0, 0, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+                }
+
+                // 6. Convert to Image for Display/Download
+                const dataURL = outputCanvas.toDataURL('image/jpeg', 0.9);
+                finalImage.src = dataURL;
+                finalImage.classList.remove('hidden'); // Show image
+                saveBtn.style.display = 'block'; // Show button
+                processing.classList.add('hidden'); // Hide loader
+                
+                // Re-enable start button
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fas fa-redo"></i> Bagong Session';
+
+            }, 100);
+        }
+
+        function drawPhoto(imgCanvas, x, y, w, h) {
+            // White Border
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(x-10, y-10, w+20, h+20);
+            
+            // Image Crop (Cover fit)
+            const imgRatio = imgCanvas.width / imgCanvas.height;
+            const targetRatio = w / h;
+            let sx=0, sy=0, sw=imgCanvas.width, sh=imgCanvas.height;
+
+            if (imgRatio > targetRatio) {
+                sw = sh * targetRatio;
+                sx = (imgCanvas.width - sw) / 2;
+            } else {
+                sh = sw / targetRatio;
+                sy = (imgCanvas.height - sh) / 2;
+            }
+            ctx.drawImage(imgCanvas, sx, sy, sw, sh, x, y, w, h);
+            
+            // Inner Shadow/Vignette (Optional elegant touch)
+            const grad = ctx.createLinearGradient(x, y, x, y+h/4);
+            grad.addColorStop(0, "rgba(0,0,0,0.2)");
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = grad;
+            ctx.fillRect(x, y, w, h);
+        }
+
+        saveBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'Reunion2025_Memory.jpg';
+            link.href = finalImage.src;
+            link.click();
+        };
+
+        // --- FIREWORKS ANIMATION ---
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let particles = [];
+        
+        function resizeFw() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
+        window.onresize = resizeFw; 
+        resizeFw();
+
+        class Particle {
+            constructor(x, y, color, velocity) {
+                this.x = x; this.y = y; this.color = color;
+                this.velocity = velocity;
+                this.alpha = 1;
+                this.radius = Math.random() * 2 + 1; // Varied size
+                // Slower decay for longer visibility
+                this.decay = Math.random() * 0.01 + 0.005; 
+            }
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = this.alpha;
+                fwCtx.fillStyle = this.color;
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+            update() {
+                this.velocity.x *= 0.98; // Friction
+                this.velocity.y *= 0.98;
+                this.velocity.y += 0.05; // Gravity
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+        }
+
+        const fwColors = ['#D4AF37', '#F3E5AB', '#E2E8F0', '#FF4500', '#FFD700', '#00BFFF'];
+
+        function createFirework() {
+            const x = Math.random() * fwCanvas.width;
+            const y = Math.random() * (fwCanvas.height * 0.6); // Slightly lower range allowed
+            const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+            
+            // Increased particle count from 40 to 80
+            for (let i = 0; i < 80; i++) {
+                const angle = (Math.PI * 2) * (i / 80);
+                // Increased velocity from 4 to 6 for bigger explosion
+                const speed = Math.random() * 6;
+                const velocity = {
+                    x: Math.cos(angle) * speed,
+                    y: Math.sin(angle) * speed
+                };
+                particles.push(new Particle(x, y, color, velocity));
+            }
+        }
+
+        function animateFireworks() {
+            // Set source-over for the trail effect
+            fwCtx.globalCompositeOperation = 'source-over';
+            // Reduced alpha from 0.1 to 0.05 to make trails longer/brighter
+            fwCtx.fillStyle = 'rgba(0, 0, 0, 0.05)'; 
+            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+            
+            // Use lighter composite for "glow" effect when particles overlap
+            fwCtx.globalCompositeOperation = 'lighter';
+
+            particles.forEach((p, index) => {
+                if (p.alpha > 0) {
+                    p.update();
+                    p.draw();
+                } else {
+                    particles.splice(index, 1);
+                }
+            });
+
+            // Increased spawn rate slightly (0.03 -> 0.05)
+            if (Math.random() < 0.05) createFirework(); 
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+    </script>
+</body>
+</html>
